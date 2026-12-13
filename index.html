@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koppuravuri Kumari Brunda – Cloud &amp; DevOps Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a Cloud and DevOps engineer. Shows a short profile, key numbers, skills grouped by area, work experience, AWS and Terraform projects, education, certifications and contact links. Single-page online CV with light and dark themes, similar to a developer portfolio.">
+<style>
+:root{
+  --bg:#f6f8fb;--surface:#ffffff;--text:#16213a;--muted:#55627d;--line:#dde3ee;
+  --accent:#1f3864;--accent-2:#2f6fdb;--chip:#eaf0fb;--chip-text:#1f3864;--on-accent:#ffffff;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1424;--surface:#151c30;--text:#e8edf8;--muted:#9aa8c7;--line:#26304a;
+    --accent:#8fb4ff;--accent-2:#6a9bff;--chip:#1d2744;--chip-text:#c9dafc;--on-accent:#0e1424;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1424;--surface:#151c30;--text:#e8edf8;--muted:#9aa8c7;--line:#26304a;
+  --accent:#8fb4ff;--accent-2:#6a9bff;--chip:#1d2744;--chip-text:#c9dafc;--on-accent:#0e1424;color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.top nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.top nav a{color:var(--muted)}
+.toggle{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.hero{padding:40px 0 28px}
+.hero h1{margin:0 0 6px;font-size:clamp(30px,6vw,46px);line-height:1.1;color:var(--accent);letter-spacing:-0.02em}
+.hero .role{font-size:clamp(17px,3vw,22px);font-weight:600;margin:0 0 14px}
+.hero p.lead{max-width:640px;color:var(--muted);margin:0 0 22px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:28px;color:var(--accent);line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding:30px 0 6px}
+h2{font-size:20px;margin:0 0 14px;color:var(--accent);display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.card h3{margin:0;font-size:17px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:2px 0 8px}
+.card ul{margin:8px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--chip);color:var(--chip-text);border-radius:999px;padding:3px 11px;font-size:13px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.skills .card{margin:0}
+.skills h3{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.skills .chips{margin-top:0}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+footer{padding:36px 0 44px;text-align:center;color:var(--muted);font-size:14px}
+footer .btns{justify-content:center;margin-bottom:14px}
+@media (max-width:520px){.top nav{display:none}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <nav aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a></nav>
+    <button class="toggle" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </header>
+
+  <main>
+  <div class="hero">
+    <h1>Koppuravuri Kumari Brunda</h1>
+    <p class="role">Cloud &amp; DevOps Engineer</p>
+    <p class="lead">SDET at CRED building CI/CD infrastructure and test automation, and creating AWS projects with Terraform, Docker and GitHub Actions. Based in Bengaluru, India.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:brunda2k5@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/koppuravuri-kumari-brunda-3947b3279/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/kumaribrunda" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>200+</b><span>Frontend sanity tests automated</span></div>
+    <div class="stat"><b>100+</b><span>Backend end-to-end tests automated</span></div>
+    <div class="stat"><b>585</b><span>Regression test cases run by Claude Code agents</span></div>
+    <div class="stat"><b>77</b><span>Merged pull requests across 6 repositories</span></div>
+  </div>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="card">
+      <p style="margin:0">Cloud &amp; DevOps engineer with hands-on experience in AWS cloud infrastructure, Infrastructure as Code, CI/CD automation, containerization and cloud-based deployment workflows. Currently an SDET at CRED, engineering CI/CD infrastructure with GitHub Actions and AWS EC2, implementing OIDC authentication, and automating frontend and backend testing across real devices.</p>
+      <p style="margin:10px 0 0;color:var(--muted)">Open to opportunities in Cloud Engineering, DevOps Engineering and Platform Engineering.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="card"><h3>Cloud (AWS)</h3><div class="chips"><span class="chip">EC2</span><span class="chip">VPC</span><span class="chip">Lambda</span><span class="chip">API Gateway</span><span class="chip">DynamoDB</span><span class="chip">S3</span><span class="chip">IAM</span><span class="chip">CloudWatch</span><span class="chip">Serverless</span></div></div>
+      <div class="card"><h3>DevOps &amp; CI/CD</h3><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">CI/CD Pipelines</span><span class="chip">Build Automation</span><span class="chip">Deployment Automation</span><span class="chip">Infrastructure Automation</span></div></div>
+      <div class="card"><h3>Infrastructure as Code</h3><div class="chips"><span class="chip">Terraform</span><span class="chip">Reusable Modules</span><span class="chip">Remote State</span><span class="chip">Drift Detection</span><span class="chip">Provisioning</span></div></div>
+      <div class="card"><h3>Containers &amp; Version Control</h3><div class="chips"><span class="chip">Docker</span><span class="chip">Containerization</span><span class="chip">Git</span><span class="chip">GitHub</span></div></div>
+      <div class="card"><h3>Monitoring &amp; Observability</h3><div class="chips"><span class="chip">CloudWatch</span><span class="chip">Grafana Loki</span><span class="chip">Logging</span><span class="chip">Troubleshooting</span><span class="chip">Observability</span></div></div>
+      <div class="card"><h3>Cloud Security</h3><div class="chips"><span class="chip">IAM</span><span class="chip">Least Privilege</span><span class="chip">OIDC</span><span class="chip">Secrets Management</span><span class="chip">MFA</span></div></div>
+      <div class="card"><h3>OS &amp; Scripting</h3><div class="chips"><span class="chip">Linux</span><span class="chip">Bash</span><span class="chip">Python</span></div></div>
+      <div class="card"><h3>Programming &amp; Databases</h3><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">MySQL</span><span class="chip">MongoDB</span></div></div>
+      <div class="card"><h3>Automation &amp; Testing</h3><div class="chips"><span class="chip">Appium</span><span class="chip">TestNG</span><span class="chip">Selenium</span><span class="chip">JUnit</span><span class="chip">API Testing</span><span class="chip">BrowserStack</span><span class="chip">Locust</span></div></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="card">
+      <h3>Software Development Engineer in Test (SDET) · CRED</h3>
+      <div class="meta"><span>Bengaluru, India · Intern Sep 2025 – Jun 2026, Full-Time Consultant Jul 2026 – Present</span><span>Sep 2025 – Present</span></div>
+      <ul>
+        <li>Engineered CI/CD infrastructure using GitHub Actions and AWS EC2 with on-demand self-hosted runners, OIDC authentication and secrets management, automating build and deployment workflows for <strong>2</strong> Android applications to BrowserStack.</li>
+        <li>Automated nightly cloud-based testing pipelines on BrowserStack real devices with parallel two-device Appium/TestNG execution, covering <strong>200+</strong> frontend sanity tests and <strong>100+</strong> backend end-to-end tests.</li>
+        <li>Implemented production log monitoring with Grafana Loki, identifying issues affecting <strong>27</strong> users and improving production troubleshooting.</li>
+        <li>Built Locust-based load-testing and network-impairment tools to evaluate call resilience under <strong>46%</strong> packet loss.</li>
+        <li>Built <strong>2</strong> LLM-based agents in Codelens that convert PRDs and Figma designs into automated test suites.</li>
+        <li>Developed Claude Code agents for CI/CD pipeline failure triage and regression execution across <strong>585</strong> test cases.</li>
+        <li>Contributed <strong>77</strong> merged pull requests across <strong>6</strong> repositories.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>DevOps Intern · UptoSkills</h3>
+      <div class="meta"><span>Virtual</span><span>Jan 2025 – Apr 2025</span></div>
+      <ul>
+        <li>Contributed to CI/CD workflows and software deployment activities.</li>
+        <li>Worked with Git version control and automation scripts to support development workflows.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="card">
+      <h3>AWS Serverless Notes Management Platform</h3>
+      <div class="meta"><span class="tag">Sep 2026 – Nov 2026</span></div>
+      <ul>
+        <li>Serverless REST API built with Python and FastAPI on AWS Lambda and Amazon API Gateway, with all four CRUD operations stored in DynamoDB.</li>
+        <li>Provisioned five AWS services with Terraform Infrastructure as Code, using least-privilege IAM roles.</li>
+        <li>Automated testing and deployment with GitHub Actions; containerized with Docker and monitored with CloudWatch logging.</li>
+      </ul>
+      <div class="chips"><span class="chip">AWS Lambda</span><span class="chip">API Gateway</span><span class="chip">DynamoDB</span><span class="chip">FastAPI</span><span class="chip">Terraform</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">IAM</span><span class="chip">CloudWatch</span></div>
+    </div>
+    <div class="card">
+      <h3>Automated Cloud Infrastructure Provisioning &amp; Management</h3>
+      <div class="meta"><span class="tag">Present</span></div>
+      <ul>
+        <li>Reusable Terraform modules that provision AWS infrastructure, including VPCs, subnets, route tables and security groups.</li>
+        <li>Dev and Staging environments with remote Terraform state management and infrastructure drift detection.</li>
+        <li>Terraform CI/CD workflows in GitHub Actions with validation, plan/apply stages and AWS IAM OIDC authentication.</li>
+      </ul>
+      <div class="chips"><span class="chip">AWS</span><span class="chip">Terraform</span><span class="chip">GitHub Actions</span><span class="chip">IAM</span><span class="chip">OIDC</span></div>
+    </div>
+    <div class="card">
+      <h3>Enhancing Authentication Mechanisms in Public Cloud Environments</h3>
+      <ul>
+        <li>Secure cloud authentication using Firebase Authentication and Twilio OTP, with token-based access control and Multi-Factor Authentication.</li>
+      </ul>
+      <div class="chips"><span class="chip">Firebase Auth</span><span class="chip">Twilio OTP</span><span class="chip">Token-Based Auth</span><span class="chip">MFA</span></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education &amp; Certifications</h2>
+    <div class="card">
+      <h3>B.Tech, Computer Science and Engineering</h3>
+      <div class="meta"><span>Specialization: Cloud Technology &amp; Information Security · Jain University, Bengaluru</span><span>2026</span></div>
+      <p style="margin:0">CGPA: 9.3/10</p>
+      <p style="margin:8px 0 0;color:var(--muted);font-size:14px">Senior Secondary, Narayana Junior College, Vijayawada · 2022 · 93% &nbsp;|&nbsp; Secondary, Narayana E-Techno School, Vijayawada · 2020 · 98%</p>
+    </div>
+    <div class="card">
+      <h3>Certifications</h3>
+      <div class="chips"><span class="chip">Cybersecurity Essentials – Cisco</span><span class="chip">Cloud Technology – NPTEL</span><span class="chip">Machine Learning Foundation – Infosys</span><span class="chip">Generative AI – TATA</span></div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="btns">
+      <a class="btn primary" href="mailto:brunda2k5@gmail.com">Let’s connect</a>
+      <a class="btn" href="https://www.linkedin.com/in/koppuravuri-kumari-brunda-3947b3279/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/kumaribrunda" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div>© Koppuravuri Kumari Brunda · Bengaluru, India</div>
+  </footer>
+</div>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById("theme");
+  btn.addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    var dark=cur?cur==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.setAttribute("data-theme",dark?"light":"dark");
+  });
+})();
+</script>
+</body>
+</html>
